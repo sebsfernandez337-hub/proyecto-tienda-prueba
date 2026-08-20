@@ -1,0 +1,42 @@
+class producto_tienda:
+    def __init__(self, nombre, precio, cantidad):
+        self.nombre = nombre
+        self.precio = precio
+        self.cantidad = cantidad
+
+p1 = producto_tienda ("suavitel", 3000, 1234)
+p2 = producto_tienda ("Jabon rey", 2500, 4321)
+p3 = producto_tienda ("clorox", 3500, 2124)
+p4 = producto_tienda ("fabuloso", 4000, 3210)
+
+lista_productos = []
+lista_productos.append(p1)
+lista_productos.append(p2)
+lista_productos.append(p3)
+lista_productos.append(p4)
+for p in lista_productos:
+    print(p.nombre, p.precio, p.cantidad)   
+
+def valor_total(lista):
+    total = 0
+    for p in lista:
+        a = p.precio * p.cantidad 
+        total = total + a
+    return total
+print(valor_total(lista_productos))
+
+def venta_productos(lista, nombre_producto, cantidad_vender):
+    for p in lista:
+        if p.nombre == nombre_producto:
+            print("Acabas de seleccionar un producto")
+            if cantidad_vender > p.cantidad:
+                print("no hay suficiente stock")
+            
+            else:
+                print("venta realizada")
+                p.cantidad = p.cantidad - cantidad_vender
+
+venta_productos(lista_productos, "clorox", 4)
+print(valor_total(lista_productos))
+
+
